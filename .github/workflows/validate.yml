@@ -15,9 +15,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build dist from src
+      - name: Validate src against JSON Schema
+        run: |
+          python -m pip install --quiet jsonschema
+          python3 -c "import json, jsonschema; jsonschema.validate(json.load(open('src/curated.json')), json.load(open('schema/catalog.schema.json')))"
+      - name: Validate and build dist from src
         run: python3 scripts/build_catalog.py
       - name: Verify committed dist matches src
         run: git diff --exit-code dist
       - name: Verify checksum sidecar
-        run: cd dist && sha256sum -c catalog.v1.json.gz.sha256 && python3 -c "import json; d=json.load(open('catalog.v1.json')); assert d['models'], 'empty catalog'; print('models:', len(d['models']))"
+        run: |
+          cd dist
+          sha256sum -c catalog.v1.json.gz.sha256
+          python3 -c "import json; d=json.load(open('catalog.v1.json')); assert d['models'], 'empty catalog'; active=sum(1 for m in d['models'] if m['model'].get('lifecycleStatus','ACTIVE')=='ACTIVE'); print(f'models={len(d[\"models\"])} active={active} deprecated={len(d[\"models\"])-active}')"

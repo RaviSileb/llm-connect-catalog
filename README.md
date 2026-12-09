@@ -166,13 +166,22 @@ a varuje při zastaralých údajích, proto ho při věcné změně aktualizujte
 
 ## Aktuální obsah
 
-Katalog obsahuje 13 modelů: aktivní modely
-(`meta-llama-3.1-70b-instruct`, `claude-3.5-sonnet`, `gpt-4o`, `deepseek-v3`,
-`mistral-large-2`, `phi-3.5-mini-instruct`, `muse-ember-1.1`,
-`gemini-4-neon`, `gemini-4-hydrogen`, `gemini-4-carbon`,
-`gemini-nano-banana-3`) a vyřazené modely s důvodem
-(`muse-ember` → nahrazen verzí 1.1, `gemini-4-argon` → odebrán z aplikace
-a nahrazen modely Neon, Hydrogen a Carbon).
+Katalog obsahuje **27 modelů** (23 aktivních a 4 vyřazené) napříč poskytovateli
+`Google`, `OpenAI`, `Anthropic`, `Meta`, `DeepSeek`, `Mistral`, `xAI`, `Groq` a `Microsoft`:
+
+- **Aktivní modely:**
+  - Google: `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-nano-banana-3`, `gemma-4-26b-a4b` (lokální), `gemma-4-31b`
+  - OpenAI: `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `gpt-4o` (legacy API)
+  - Anthropic: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`
+  - Meta: `muse-ember-1.1`, `meta-llama-3.1-70b-instruct` (lokální)
+  - DeepSeek: `deepseek-flash` (`DeepSeek-V4.1-Flash-1017`), `deepseek-v3` (legacy)
+  - Mistral: `mistral-large-4`, `mistral-small-4`
+  - xAI: `grok-4.7`
+  - Groq: `gpt-oss-120b`
+  - Microsoft: `phi-3.5-mini-instruct` (lokální)
+- **Vyřazené modely (`DEPRECATED`):** `claude-3.5-sonnet` (nahrazen `claude-sonnet-5-5`),
+  `mistral-large-2` (nahrazen `mistral-large-4`), `muse-ember` (nahrazen `muse-ember-1.1`),
+  `gemini-4-argon` (odebrán z aplikace a nahrazen modely Neon, Hydrogen a Carbon).
 
 ## Rozsah a odpovědnost
 
