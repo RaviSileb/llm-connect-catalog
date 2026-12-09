@@ -1,0 +1,746 @@
+{
+  "generatedAt": "2026-12-09T02:00:00Z",
+  "version": "catalog.v1",
+  "demo": false,
+  "sourceNote": "zdroj: veřejný kurátorovaný katalog llm-connect-catalog",
+  "models": [
+    {
+      "model": {
+        "id": "meta-llama-3.1-70b-instruct",
+        "canonicalName": "Meta-Llama-3.1-70B-Instruct",
+        "provider": "Meta",
+        "family": "Llama 3.1",
+        "releaseDate": "2024-07-23",
+        "knowledgeCutoff": "2023-12",
+        "contextWindowTokens": 131072,
+        "maxOutputTokens": 4096,
+        "architectureType": "DENSE",
+        "parameterCountB": 70.6,
+        "isOpenWeights": true,
+        "zdrAvailable": true,
+        "recommendedUse": "Kódování, analýza, české dokumenty, soukromí",
+        "strengths": [
+          "Komplexní vývoj SW (refaktoring, testy)",
+          "Lokální zpracování citlivých dat & GDPR dokumentů"
+        ],
+        "limitations": [
+          "Multimodální úlohy (chybí vize/audio v tomto checkpointu)"
+        ],
+        "tags": [
+          "Lokální (Ollama LAN)",
+          "Zdarma",
+          "Kódování",
+          "Čeština"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.1,
+        "recommendedMaxTokens": 4096,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Bez předplatného (lokální runtime)",
+        "accessNote": "Lokální běh přes Ollama v síti LAN; API klíč není potřeba."
+      },
+      "capabilities": {
+        "toolUse": true,
+        "jsonSchema": true
+      },
+      "pricing": {
+        "channel": "LOCAL",
+        "inputPer1m": 0.0,
+        "outputPer1m": 0.0
+      },
+      "officialScores": {
+        "arenaEloOverall": 1240.0,
+        "arenaEloCoding": 1215.0,
+        "arenaEloHard": 1190.0,
+        "sweBenchVerified": 49.2,
+        "liveCodeBench": 41.0,
+        "gpqaDiamond": 46.8,
+        "math500": 78.0,
+        "ruler128k": 82.0,
+        "medianTps": 34.0,
+        "medianTtftMs": 14.0,
+        "sourceUpdatedAt": "demo dataset (mockup)"
+      },
+      "localInstance": {
+        "endpointUrl": "http://192.168.1.50:11434/v1/chat/completions",
+        "quantization": "Q4_K_M GGUF",
+        "diskSizeGb": 42.5,
+        "gpuAcceleration": "CUDA (2x RTX 3090 / NVLink)",
+        "vramUsedGb": 41.2,
+        "vramTotalGb": 48.0,
+        "pingMs": 2.1,
+        "availabilityPercent": 100.0,
+        "measuredTtftMs": 14.0,
+        "measuredTps": 34.0,
+        "packetLossPercent": 0.0,
+        "throughputHistoryTps": [
+          12.0,
+          58.0,
+          118.0,
+          142.0,
+          152.0,
+          158.0,
+          162.0,
+          165.0
+        ],
+        "throughputContextTokens": [
+          1000,
+          4000,
+          8000,
+          16000,
+          22000,
+          26000,
+          30000,
+          32000
+        ]
+      }
+    },
+    {
+      "model": {
+        "id": "claude-3.5-sonnet",
+        "canonicalName": "Claude 3.5 Sonnet (v2)",
+        "provider": "Anthropic",
+        "family": "Claude 3.5",
+        "releaseDate": "2024-10-22",
+        "knowledgeCutoff": "2024-04",
+        "contextWindowTokens": 200000,
+        "maxOutputTokens": 8192,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "recommendedUse": "Složité uvažování, revize kódu, logika",
+        "strengths": [
+          "Komplexní uvažování a analýza"
+        ],
+        "limitations": [
+          "Cloud latence závislá na připojení"
+        ],
+        "tags": [
+          "Cloud API",
+          "Komerční",
+          "Uvažování"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 8192,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč Anthropic",
+        "accessNote": "Dostupné přes Anthropic API s aktivním klíčem; úroveň a limity dle tarifu účtu."
+      },
+      "capabilities": {
+        "vision": true,
+        "toolUse": true,
+        "jsonSchema": true,
+        "reasoningTokens": true,
+        "promptCaching": true
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 3.0,
+        "outputPer1m": 15.0,
+        "cacheReadPer1m": 0.3,
+        "cacheWritePer1m": 3.75
+      },
+      "officialScores": {
+        "arenaEloOverall": 1272.0,
+        "arenaEloCoding": 1260.0,
+        "arenaEloHard": 1245.0,
+        "sweBenchVerified": 49.0,
+        "liveCodeBench": 44.0,
+        "gpqaDiamond": 59.4,
+        "math500": 86.0,
+        "ruler128k": 88.0,
+        "medianTps": 68.0,
+        "medianTtftMs": 185.0,
+        "sourceUpdatedAt": "demo dataset (mockup)"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "gpt-4o",
+        "canonicalName": "GPT-4o (2024-11-20)",
+        "provider": "OpenAI",
+        "family": "GPT-4o",
+        "releaseDate": "2024-11-20",
+        "knowledgeCutoff": "2023-10",
+        "contextWindowTokens": 128000,
+        "maxOutputTokens": 16384,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "recommendedUse": "Multimodální úlohy, JSON API, rychlý chat",
+        "strengths": [
+          "Multimodální analýza"
+        ],
+        "limitations": [
+          "Cloud náklady při velkých objemech"
+        ],
+        "tags": [
+          "Cloud API",
+          "Rychlý",
+          "Multimodální"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 1.0,
+        "recommendedRepetitionPenalty": 1.1,
+        "recommendedMaxTokens": 4096,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč OpenAI",
+        "accessNote": "Dostupné přes OpenAI API s aktivním klíčem; úroveň a limity dle tarifu účtu."
+      },
+      "capabilities": {
+        "vision": true,
+        "audioIn": true,
+        "toolUse": true,
+        "jsonSchema": true,
+        "promptCaching": true
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 2.5,
+        "outputPer1m": 10.0,
+        "cacheReadPer1m": 1.25,
+        "cacheWritePer1m": 2.5
+      },
+      "officialScores": {
+        "arenaEloOverall": 1286.0,
+        "arenaEloCoding": 1252.0,
+        "arenaEloHard": 1238.0,
+        "sweBenchVerified": 38.8,
+        "liveCodeBench": 39.0,
+        "gpqaDiamond": 53.6,
+        "math500": 84.0,
+        "ruler128k": 84.0,
+        "medianTps": 74.0,
+        "medianTtftMs": 130.0,
+        "sourceUpdatedAt": "demo dataset (mockup)"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "deepseek-v3",
+        "canonicalName": "DeepSeek-V3",
+        "provider": "DeepSeek",
+        "family": "DeepSeek-V3",
+        "releaseDate": "2024-12-26",
+        "knowledgeCutoff": "2024-07",
+        "contextWindowTokens": 64000,
+        "maxOutputTokens": 8192,
+        "architectureType": "MOE",
+        "parameterCountB": 671.0,
+        "isOpenWeights": true,
+        "zdrAvailable": false,
+        "recommendedUse": "Programování, matematika, levné reasoning",
+        "strengths": [
+          "Výborný poměr cena/výkon"
+        ],
+        "limitations": [
+          "Menší kontext než top cloud modely"
+        ],
+        "tags": [
+          "Cloud API",
+          "Kódování"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 4096,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč DeepSeek",
+        "accessNote": "Placené API s velmi nízkými sazbami za token."
+      },
+      "capabilities": {
+        "toolUse": true,
+        "jsonSchema": true,
+        "reasoningTokens": true
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 0.14,
+        "outputPer1m": 0.28
+      },
+      "officialScores": {
+        "arenaEloOverall": 1261.0,
+        "arenaEloCoding": 1272.0,
+        "arenaEloHard": 1205.0,
+        "sweBenchVerified": 42.0,
+        "liveCodeBench": 46.0,
+        "gpqaDiamond": 51.1,
+        "math500": 89.1,
+        "ruler128k": 76.0,
+        "medianTps": 55.0,
+        "medianTtftMs": 210.0,
+        "sourceUpdatedAt": "demo dataset (mockup)"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "mistral-large-2",
+        "canonicalName": "Mistral Large 2",
+        "provider": "Mistral",
+        "family": "Mistral Large",
+        "releaseDate": "2024-07-24",
+        "knowledgeCutoff": "2023-12",
+        "contextWindowTokens": 128000,
+        "maxOutputTokens": 8192,
+        "architectureType": "DENSE",
+        "parameterCountB": 123.0,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "recommendedUse": "Evropské právo, vícejazyčná analýza",
+        "strengths": [
+          "Vícejazyčná analýza vč. češtiny"
+        ],
+        "limitations": [
+          "Cloud latence"
+        ],
+        "tags": [
+          "Cloud API",
+          "Čeština"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 4096,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč Mistral",
+        "accessNote": "Dostupné přes Mistral API s aktivním klíčem."
+      },
+      "capabilities": {
+        "toolUse": true,
+        "jsonSchema": true
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 2.0,
+        "outputPer1m": 6.0
+      },
+      "officialScores": {
+        "arenaEloOverall": 1218.0,
+        "arenaEloCoding": 1201.0,
+        "arenaEloHard": 1180.0,
+        "sweBenchVerified": 34.5,
+        "liveCodeBench": 36.0,
+        "gpqaDiamond": 44.0,
+        "math500": 74.0,
+        "ruler128k": 80.0,
+        "medianTps": 48.0,
+        "medianTtftMs": 165.0,
+        "sourceUpdatedAt": "demo dataset (mockup)"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "phi-3.5-mini-instruct",
+        "canonicalName": "Phi-3.5-mini-instruct",
+        "provider": "Microsoft",
+        "family": "Phi-3.5",
+        "releaseDate": "2024-08-23",
+        "knowledgeCutoff": "2024-02",
+        "contextWindowTokens": 128000,
+        "maxOutputTokens": 4096,
+        "architectureType": "DENSE",
+        "parameterCountB": 3.8,
+        "isOpenWeights": true,
+        "zdrAvailable": true,
+        "recommendedUse": "Offline sumarizace, rychlá filtrace",
+        "strengths": [
+          "Offline běh na CPU/GPU bez sítě"
+        ],
+        "limitations": [
+          "Nižší kvalita komplexních úloh"
+        ],
+        "tags": [
+          "Lokální (On-Device)",
+          "Zdarma",
+          "Rychlý"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.1,
+        "recommendedMaxTokens": 2048,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Bez předplatného (on-device)",
+        "accessNote": "Lokální běh přímo na zařízení; API klíč není potřeba."
+      },
+      "capabilities": {
+        "toolUse": true,
+        "jsonSchema": true
+      },
+      "pricing": {
+        "channel": "LOCAL",
+        "inputPer1m": 0.0,
+        "outputPer1m": 0.0
+      },
+      "officialScores": {
+        "arenaEloOverall": 1120.0,
+        "arenaEloCoding": 1095.0,
+        "arenaEloHard": null,
+        "sweBenchVerified": null,
+        "liveCodeBench": null,
+        "gpqaDiamond": 38.0,
+        "math500": 62.0,
+        "ruler128k": 70.0,
+        "medianTps": 52.0,
+        "medianTtftMs": 4.0,
+        "sourceUpdatedAt": "demo dataset (mockup)"
+      },
+      "localInstance": {
+        "endpointUrl": "http://127.0.0.1:11434/v1/chat/completions",
+        "quantization": "Q4_K_M GGUF",
+        "diskSizeGb": 2.4,
+        "gpuAcceleration": "CPU/GPU (lokální)",
+        "measuredTtftMs": 4.0,
+        "measuredTps": 52.0
+      }
+    },
+    {
+      "model": {
+        "id": "muse-ember-1.1",
+        "canonicalName": "Muse Ember 1.1",
+        "provider": "Meta",
+        "family": "Muse",
+        "releaseDate": "2026-12-08",
+        "knowledgeCutoff": null,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 524288,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Meta Model API: zdarma do 15. 12. 2026, poté placená úroveň",
+        "accessNote": "Dostupné přes Meta Model API (api.meta.ai) i OpenRouter. Nejlevnější model rodiny Muse pro agenty a vysoký objem.",
+        "recommendedUse": "Agenti a subagenti, vysoký objem úloh, kódování za nízkou cenu",
+        "strengths": [
+          "Nejlepší poměr cena/výkon ve své třídě (Artificial Analysis Index 41)",
+          "Silný v agentních a kódovacích úlohách pro svou velikost"
+        ],
+        "limitations": [
+          "Nižší znalostní pokrytí než větší modely rodiny Muse",
+          "Vyšší míra halucinací oproti předchůdci"
+        ],
+        "tags": [
+          "Cloud API",
+          "Levný",
+          "Agentní",
+          "Nový"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 8192
+      },
+      "capabilities": {
+        "vision": true,
+        "audioIn": true,
+        "toolUse": true,
+        "jsonSchema": true,
+        "reasoningTokens": true,
+        "promptCaching": true
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 0.07,
+        "outputPer1m": 0.35,
+        "cacheReadPer1m": 0.002
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "Artificial Analysis, 2026-12-08"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "muse-ember",
+        "canonicalName": "Muse Ember",
+        "provider": "Meta",
+        "family": "Muse",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "DEPRECATED",
+        "subscriptionTier": "Meta Model API",
+        "accessNote": "První generace Ember; od 8. 12. 2026 nahrazena modelem muse-ember-1.1 (inteligence +5 bodů, cena o 30 % nižší).",
+        "recommendedUse": "Nahrazen modelem Muse Ember 1.1",
+        "strengths": [
+          "Efektivní malý model první generace rodiny Muse"
+        ],
+        "limitations": [
+          "Nahrazen verzí 1.1; vyšší cena za token než nástupce"
+        ],
+        "tags": [
+          "Vyřazený"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 4096
+      },
+      "capabilities": {
+        "vision": true,
+        "toolUse": true,
+        "reasoningTokens": true
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 0.1,
+        "outputPer1m": 0.5
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "Artificial Analysis, 2026-12-08"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "gemini-4-argon",
+        "canonicalName": "Gemini 4 Argon",
+        "provider": "Google",
+        "family": "Gemini 4",
+        "releaseDate": "2026-10-13",
+        "knowledgeCutoff": null,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "DEPRECATED",
+        "subscriptionTier": "Dříve Google AI Pro/Ultra; nyní jen placené API",
+        "accessNote": "V aplikaci Gemini odebrán 18. 11. 2026 (nahradily Neon a Hydrogen). API dál za $4/$20 za 1M; od 15. 12. 2026 požadavky směřují na Gemini 4 Carbon.",
+        "recommendedUse": "Složité úlohy a výzkum (dříve výchozí model předplatného)",
+        "strengths": [
+          "Velmi silný v obecných a kódovacích testech",
+          "Kontext 1M tokenů s nastavitelnou úrovní uvažování"
+        ],
+        "limitations": [
+          "Odebrán z aplikace i AI Studia; nahrazen modely Neon a Carbon"
+        ],
+        "tags": [
+          "Vyřazený z aplikace",
+          "Předplatné"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 8192
+      },
+      "capabilities": {
+        "vision": true,
+        "toolUse": true,
+        "jsonSchema": true,
+        "reasoningTokens": true
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 4.0,
+        "outputPer1m": 20.0
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "Google blog, 2026-10-13; AI Daily, 2026-12-08"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "gemini-4-neon",
+        "canonicalName": "Gemini 4 Neon",
+        "provider": "Google",
+        "family": "Gemini 4",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Google AI Pro a Ultra (v předplatném; i placené API)",
+        "accessNote": "Aktuální „myslící“ model předplatného Pro od 18. 11. 2026; v aplikaci nahradil Argon.",
+        "recommendedUse": "Složité interaktivní úlohy, refaktoring napříč soubory, analýza",
+        "strengths": [
+          "Nástupce Argonu pro předplatné Pro a Ultra"
+        ],
+        "limitations": [
+          "Ceny API zatím v katalogu nezveřejněny"
+        ],
+        "tags": [
+          "Předplatné Pro",
+          "Nový"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 8192
+      },
+      "capabilities": {
+        "toolUse": true,
+        "reasoningTokens": true
+      },
+      "pricing": {
+        "channel": "API"
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "Google podpora, 2026-11-18"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "gemini-4-hydrogen",
+        "canonicalName": "Gemini 4 Hydrogen",
+        "provider": "Google",
+        "family": "Gemini 4",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Google AI Plus, Pro i Ultra (v předplatném; i placené API)",
+        "accessNote": "Nový výchozí model předplatného od listopadu 2026; rychlá větev režimu Auto v aplikaci Gemini.",
+        "recommendedUse": "Běžné kódování a každodenní úlohy s rychlou odezvou",
+        "strengths": [
+          "Výchozí rychlý model předplatného"
+        ],
+        "limitations": [
+          "Ceny API zatím v katalogu nezveřejněny"
+        ],
+        "tags": [
+          "Předplatné",
+          "Výchozí"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 8192
+      },
+      "capabilities": {
+        "toolUse": true,
+        "reasoningTokens": true
+      },
+      "pricing": {
+        "channel": "API"
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "Google podpora, 2026-11-18"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "gemini-4-carbon",
+        "canonicalName": "Gemini 4 Carbon",
+        "provider": "Google",
+        "family": "Gemini 4",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Google AI Ultra (v předplatném); placené API $4/$20",
+        "accessNote": "Vrcholný model předplatného Ultra. Od 15. 12. 2026 přebírá API požadavky Argonu (stejné schéma i limity).",
+        "recommendedUse": "Nejtěžší problémy, hluboké ověřování, výzkum",
+        "strengths": [
+          "Nejhlubší uvažování rodiny Gemini 4"
+        ],
+        "limitations": [
+          "Vyšší latence a spotřeba tokenů na složité úlohy"
+        ],
+        "tags": [
+          "Předplatné Ultra"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 8192
+      },
+      "capabilities": {
+        "toolUse": true,
+        "reasoningTokens": true
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 4.0,
+        "outputPer1m": 20.0
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "AI Daily (Google), 2026-12-08"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "gemini-nano-banana-3",
+        "canonicalName": "Nano Banana 3",
+        "provider": "Google",
+        "family": "Nano Banana",
+        "releaseDate": "2026-12-08",
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Gemini app zdarma (18+); vyšší limity Google AI Pro/Ultra; API jen placený tarif",
+        "accessNote": "Dostupné v Gemini, Search, Notebook a Flow; Pro/Ultra i v Pics, Docs a Slides. API gemini-nano-banana-3 pouze placené projekty: vstup $1,50/1M, textový výstup $7,50/1M, obrázkový výstup $30/1M (1K obrázek $0,0336).",
+        "recommendedUse": "Generování a úpravy obrázků, průhledná pozadí, vrstvy a segmentace objektů",
+        "strengths": [
+          "Editace obrázků po objektech, průhledné PNG a rozklad do vrstev",
+          "Výstup obrázků až v rozlišení 8K"
+        ],
+        "limitations": [
+          "Specializovaný obrazový model, ne univerzální textový LLM",
+          "API pouze v placeném tarifu bez free tieru"
+        ],
+        "tags": [
+          "Obrázky",
+          "Cloud API",
+          "Nový",
+          "Předplatné"
+        ],
+        "recommendedTemperature": 0.7,
+        "recommendedTopP": 0.9,
+        "recommendedRepetitionPenalty": 1.0,
+        "recommendedMaxTokens": 8192
+      },
+      "capabilities": {
+        "vision": true,
+        "reasoningTokens": true
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 1.5,
+        "outputPer1m": 30.0
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "Google Gemini API pricing a release notes, 2026-12-08"
+      },
+      "localInstance": null
+    }
+  ]
+}

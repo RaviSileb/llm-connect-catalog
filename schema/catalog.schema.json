@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/RaviSileb/llm-connect-catalog/main/schema/catalog.schema.json",
+  "title": "LLM Connect curated catalog source (src/curated.json)",
+  "type": "object",
+  "required": ["generatedAt", "version", "models"],
+  "properties": {
+    "generatedAt": { "type": "string", "description": "ISO-8601 UTC timestamp of this source revision" },
+    "version": { "type": "string", "const": "catalog.v1" },
+    "demo": { "type": "boolean", "default": false },
+    "sourceNote": { "type": "string" },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/model" }
+    }
+  },
+  "$defs": {
+    "model": {
+      "type": "object",
+      "required": ["model"],
+      "properties": {
+        "model": {
+          "type": "object",
+          "required": ["id", "canonicalName", "provider"],
+          "properties": {
+            "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+            "canonicalName": { "type": "string" },
+            "provider": { "type": "string" },
+            "family": { "type": ["string", "null"] },
+            "releaseDate": { "type": ["string", "null"] },
+            "knowledgeCutoff": { "type": ["string", "null"] },
+            "contextWindowTokens": { "type": ["integer", "null"], "minimum": 0 },
+            "maxOutputTokens": { "type": ["integer", "null"], "minimum": 0 },
+            "architectureType": { "enum": ["DENSE", "MOE"], "default": "DENSE" },
+            "parameterCountB": { "type": ["number", "null"], "minimum": 0 },
+            "isOpenWeights": { "type": "boolean", "default": false },
+            "zdrAvailable": { "type": "boolean", "default": false },
+            "lifecycleStatus": { "enum": ["ACTIVE", "DEPRECATED", "UNAVAILABLE"], "default": "ACTIVE" },
+            "subscriptionTier": { "type": ["string", "null"], "description": "Úroveň předplatného/API, která model zpřístupňuje" },
+            "accessNote": { "type": ["string", "null"], "description": "Jak a proč lze model využívat; u vyřazených důvod a nástupce" },
+            "recommendedUse": { "type": ["string", "null"] },
+            "strengths": { "type": "array", "items": { "type": "string" } },
+            "limitations": { "type": "array", "items": { "type": "string" } },
+            "tags": { "type": "array", "items": { "type": "string" } },
+            "recommendedTemperature": { "type": ["number", "null"] },
+            "recommendedTopP": { "type": ["number", "null"] },
+            "recommendedRepetitionPenalty": { "type": ["number", "null"] },
+            "recommendedMaxTokens": { "type": ["integer", "null"], "minimum": 0 }
+          },
+          "additionalProperties": true
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "vision": { "type": "boolean" },
+            "audioIn": { "type": "boolean" },
+            "toolUse": { "type": "boolean" },
+            "jsonSchema": { "type": "boolean" },
+            "reasoningTokens": { "type": "boolean" },
+            "promptCaching": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        },
+        "pricing": {
+          "type": "object",
+          "properties": {
+            "channel": { "enum": ["API", "LOCAL", "WWW"], "default": "API" },
+            "inputPer1m": { "type": ["number", "null"], "minimum": 0 },
+            "outputPer1m": { "type": ["number", "null"], "minimum": 0 },
+            "cacheReadPer1m": { "type": ["number", "null"], "minimum": 0 },
+            "cacheWritePer1m": { "type": ["number", "null"], "minimum": 0 },
+            "wwwTierRequired": { "type": ["string", "null"] },
+            "wwwMessageCap": { "type": ["string", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "officialScores": {
+          "type": "object",
+          "description": "Neověřené/neuveřejněné metriky ponechejte null (aplikace zobrazí —). Zdroj uveďte do sourceUpdatedAt.",
+          "properties": {
+            "arenaEloOverall": { "type": ["number", "null"] },
+            "arenaEloCoding": { "type": ["number", "null"] },
+            "arenaEloHard": { "type": ["number", "null"] },
+            "arenaEloMath": { "type": ["number", "null"] },
+            "sweBenchVerified": { "type": ["number", "null"] },
+            "liveCodeBench": { "type": ["number", "null"] },
+            "gpqaDiamond": { "type": ["number", "null"] },
+            "math500": { "type": ["number", "null"] },
+            "ruler128k": { "type": ["number", "null"] },
+            "medianTps": { "type": ["number", "null"], "minimum": 0 },
+            "medianTtftMs": { "type": ["number", "null"], "minimum": 0 },
+            "sourceUpdatedAt": { "type": ["string", "null"], "description": "Zdroj a datum dat, např. 'Google blog, 2026-10-13'" }
+          },
+          "additionalProperties": true
+        },
+        "localInstance": { "type": ["object", "null"] }
+      },
+      "additionalProperties": true
+    }
+  }
+}

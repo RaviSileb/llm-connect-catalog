@@ -1,0 +1,23 @@
+name: validate-catalog
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build dist from src
+        run: python3 scripts/build_catalog.py
+      - name: Verify committed dist matches src
+        run: git diff --exit-code dist
+      - name: Verify checksum sidecar
+        run: cd dist && sha256sum -c catalog.v1.json.gz.sha256 && python3 -c "import json; d=json.load(open('catalog.v1.json')); assert d['models'], 'empty catalog'; print('models:', len(d['models']))"
