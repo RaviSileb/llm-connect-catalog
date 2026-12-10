@@ -14,6 +14,7 @@ katalog. Díky tomu může katalog růst a opravovat se bez nové verze aplikace
 ```text
 .
 ├── README.md                      # tento soubor: struktura a pravidla katalogu
+├── prehled-katalogu.pdf           # lidsky čitelný přehled katalogu (generován, needitovat ručně)
 ├── src/
 │   └── curated.json               # editovatelný zdroj katalogu (sem se zapisuje)
 ├── dist/
@@ -23,9 +24,10 @@ katalog. Díky tomu může katalog růst a opravovat se bez nové verze aplikace
 ├── schema/
 │   └── catalog.schema.json        # JSON Schema pro src/curated.json (validace v editorech)
 ├── scripts/
-│   └── build_catalog.py           # sestavení dist/ ze src/ (pouze standardní knihovna Pythonu)
+│   ├── build_catalog.py           # sestavení dist/ ze src/ (pouze standardní knihovna Pythonu)
+│   └── build_report.py            # lidsky čitelný přehled katalogu jako PDF (vyžaduje reportlab)
 └── .github/workflows/
-    └── validate.yml               # CI: dist/ musí odpovídat src/
+    └── validate.yml               # CI: dist/ i přehled musí odpovídat src/
 ```
 
 Editovatelný je vždy soubor `src/curated.json`. Soubory v `dist/` se
@@ -145,8 +147,9 @@ Příklad minimálního nového modelu:
    cd dist && sha256sum -c catalog.v1.json.gz.sha256 && cd ..
    ```
 
-3. Zkontrolujte vygenerované `dist/` a commitněte **zdroj i dist současně**.
-   CI ověří, že `dist/` přesně odpovídá `src/curated.json`.
+3. Přegenerujte lidsky čitelný přehled (viz níže) a zkontrolujte vygenerované
+   soubory. Commitněte **zdroj, dist i přehled současně**.
+   CI ověří, že `dist/` i `prehled-katalogu.pdf` odpovídají `src/curated.json`.
 
 Aktualizace časového razítka: pole `generatedAt` v `src/curated.json`
 udává datum této revize katalogu. Aplikace podle něj počítá stáří dat
@@ -182,6 +185,28 @@ Katalog obsahuje **27 modelů** (23 aktivních a 4 vyřazené) napříč poskyto
 - **Vyřazené modely (`DEPRECATED`):** `claude-3.5-sonnet` (nahrazen `claude-sonnet-5-5`),
   `mistral-large-2` (nahrazen `mistral-large-4`), `muse-ember` (nahrazen `muse-ember-1.1`),
   `gemini-4-argon` (odebrán z aplikace a nahrazen modely Neon, Hydrogen a Carbon).
+
+## Přehled katalogu (PDF)
+
+Lidsky čitelný přehled pro čtenáře bez JSONu je soubor
+[`prehled-katalogu.pdf`](prehled-katalogu.pdf) v kořeni repozitáře. Obsahuje
+souhrn podle poskytovatelů, tabulku aktivních modelů s cenami a schopnostmi,
+cenové a kontextové žebříčky, srovnání modelů podle oficiálních metrik
+a benchmarků, rychlosti odezvy, ceny vůči kontextu, technických parametrů
+a použití včetně přehledu oficiálních zdrojů, dále přehled vyřazených modelů
+a kartu ke každému
+modelu (doporučené použití, silné/slabé stránky, přístup, cena, metriky a jejich
+zdroj). Vše se generuje ze `src/curated.json`, takže čísla v přehledu vždy
+odpovídají zdroji a nic se do něj nepřepisuje ručně.
+
+Přegenerování (vyžaduje balíček `reportlab`; samotný katalog dál stačí
+standardní knihovna Pythonu):
+
+```bash
+python3 -m pip install reportlab
+python3 scripts/build_report.py
+python3 scripts/build_report.py --check   # ověří, že commitnuté PDF odpovídá src/
+```
 
 ## Rozsah a odpovědnost
 
