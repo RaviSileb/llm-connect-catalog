@@ -169,8 +169,8 @@ a varuje při zastaralých údajích, proto ho při věcné změně aktualizujte
 
 ## Aktuální obsah
 
-Katalog obsahuje **27 modelů** (23 aktivních a 4 vyřazené) napříč poskytovateli
-`Google`, `OpenAI`, `Anthropic`, `Meta`, `DeepSeek`, `Mistral`, `xAI`, `Groq` a `Microsoft`:
+Katalog obsahuje **33 modelů** (29 aktivních a 4 vyřazené) napříč poskytovateli
+`Google`, `OpenAI`, `Anthropic`, `Meta`, `DeepSeek`, `Mistral`, `xAI`, `Groq`, `Microsoft` a `ElevenLabs`:
 
 - **Aktivní modely:**
   - Google: `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-nano-banana-3`, `gemma-4-26b-a4b` (lokální), `gemma-4-31b`
@@ -182,6 +182,7 @@ Katalog obsahuje **27 modelů** (23 aktivních a 4 vyřazené) napříč poskyto
   - xAI: `grok-4.7`
   - Groq: `gpt-oss-120b`
   - Microsoft: `phi-3.5-mini-instruct` (lokální)
+  - ElevenLabs: `eleven-v4`, `eleven-v4-turbo`, `eleven-v3`, `eleven-multilingual-v2`, `eleven-flash-v2-5` (převod textu na řeč, TTS), `scribe-v3` (přepis řeči na text, STT)
 - **Vyřazené modely (`DEPRECATED`):** `claude-3.5-sonnet` (nahrazen `claude-sonnet-5-5`),
   `mistral-large-2` (nahrazen `mistral-large-4`), `muse-ember` (nahrazen `muse-ember-1.1`),
   `gemini-4-argon` (odebrán z aplikace a nahrazen modely Neon, Hydrogen a Carbon).

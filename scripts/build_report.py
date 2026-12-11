@@ -295,7 +295,15 @@ def price_text(entry: dict) -> str:
     if channel == "WWW":
         tier = pricing.get("wwwTierRequired") or model_of(entry).get("subscriptionTier")
         return f"předplatné{f': {tier}' if tier else ''}"
-    return f"{fmt_price(pricing.get('inputPer1m'))} vstup / {fmt_price(pricing.get('outputPer1m'))} výstup"
+    inp = pricing.get("inputPer1m")
+    out = pricing.get("outputPer1m")
+    if inp is not None and out is None:
+        # Voice TTS models are billed per character, not per token.
+        return f"{fmt_price(inp)} za 1M znaků vstupního textu"
+    if inp is None and out is None:
+        # e.g. speech-to-text billed per hour of audio; see accessNote.
+        return "tokenová cena neuvedena (cena mimo tokeny, viz poznámka modelu)"
+    return f"{fmt_price(inp)} vstup / {fmt_price(out)} výstup"
 
 
 def scores_text(entry: dict) -> str:
@@ -400,10 +408,12 @@ def model_card(entry: dict, width: float, st: dict) -> Table:
             ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
         ]))
         segments.append([two_col])
+    price_label = price_text(entry)
+    price_suffix = ("" if ("za 1M znaků" in price_label or "neuvedena" in price_label)
+                    else " (za 1M tokenů, není-li uvedeno jinak)")
     rest: list = [
         caps_line(entry, st),
-        Paragraph(f"Cena: <b>{esc(price_text(entry))}</b>"
-                  " (za 1M tokenů, není-li uvedeno jinak)", st["card_line"]),
+        Paragraph(f"Cena: <b>{esc(price_label)}</b>{price_suffix}", st["card_line"]),
     ]
     if m.get("subscriptionTier"):
         rest.append(Paragraph(
@@ -555,7 +565,9 @@ def build_story(data: dict, st: dict, width: float) -> tuple[list, list, list]:
     story.append(Paragraph("2 · Aktivní modely v přehledu", st["h1"]))
     story.append(Paragraph(
         "Ceny jsou v USD za 1 milion tokenů (vstup / výstup), lokální modely běží "
-        "na vlastním hardwaru bez API klíče, a proto stojí 0 $. Sloupec "
+        "na vlastním hardwaru bez API klíče, a proto stojí 0 $. U hlasových modelů "
+        "ElevenLabs je cena za znaky (TTS) nebo za hodinu audia (Scribe) a je upřesněná "
+        "v poznámce u modelu. Sloupec "
         "„Schopnosti“ uvádí jen ty schopnosti, které katalog u modelu potvrzuje "
         "(vize = obrázky, nástroje = function calling, uvažování = reasoning tokeny).", st["body"]))
     rows = [head_row(["Model", "Kontext", "Cena $/1M (vstup/výstup)", "Kanál", "Schopnosti"], st)]
@@ -571,6 +583,10 @@ def build_story(data: dict, st: dict, width: float) -> tuple[list, list, list]:
             price_cell = "zdarma (lokální)"
         elif channel == "WWW":
             price_cell = "předplatné"
+        elif pricing.get("inputPer1m") is not None and pricing.get("outputPer1m") is None:
+            price_cell = f"{fmt_price(pricing.get('inputPer1m'))} / 1M znaků"
+        elif pricing.get("inputPer1m") is None and pricing.get("outputPer1m") is None:
+            price_cell = "mimo tokeny, viz poznámka"
         else:
             price_cell = f"{fmt_price(pricing.get('inputPer1m'))} / {fmt_price(pricing.get('outputPer1m'))}"
         rows.append([
@@ -799,8 +815,9 @@ def build_story(data: dict, st: dict, width: float) -> tuple[list, list, list]:
     story.append(Paragraph(
         "Úplné cenové srovnání aktivních API modelů seřazené od nejlevnějšího "
         "vstupu. Lokální modely tu chybí, protože jejich cena 0 $ není API cena "
-        "(viz kapitola 4). Cache ceny u jednotlivých modelů uvádějí jejich karty "
-        "v kapitole 7.", st["small"]))
+        "(viz kapitola 4). U hlasových modelů ElevenLabs je vstupní cena za 1M znaků "
+        "(TTS); Scribe v3 má cenu za hodinu audia, proto má v tabulce „—“. "
+        "Cache ceny u jednotlivých modelů uvádějí jejich karty v kapitole 7.", st["small"]))
 
     story.append(Paragraph("5.5 · Technické srovnání: parametry a architektura", st["h2_flow"]))
     sized_entries = [e for e in models if model_of(e).get("parameterCountB") is not None]

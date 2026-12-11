@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAtEpochMs": 1796849400000,
+    "generatedAtEpochMs": 1796948515000,
     "versionTag": "catalog.v1",
-    "sha256JsonGz": "de74c524dc59713bbd04a590afd70e19214b04f4ba0c24b5612454eef527d64f",
+    "sha256JsonGz": "ae4f953d4a24b12055d0750d3965db851202530663a4284d38eb8c681cf0b6f0",
     "sha256Sqlite": null
   },
   "demo": false,
@@ -1652,6 +1652,333 @@
         "medianTps": 70.0,
         "medianTtftMs": 470.0,
         "sourceUpdatedAt": "Google Cloud Model Garden; Epoch AI, LMArena, OpenRouter (BenchLeader), 2026-12-09"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "eleven-v4",
+        "canonicalName": "Eleven v4",
+        "provider": "ElevenLabs",
+        "family": "Eleven",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč ElevenLabs (ElevenAPI)",
+        "accessNote": "Nejexpresivnější TTS model ElevenLabs; podpora 90+ jazyků, audio tagy pro jemné řízení projevu, přirozené vícerečníkové dialogy a limit 100 000 znaků na jeden požadavek. Cena $0.08 za 1 000 znaků vstupního textu, tedy $80 za 1M znaků – nejde o tokenovou cenu. Výstupem je audio, ne text.",
+        "recommendedUse": "Převod textu na přirozenou řeč (TTS) pro audioknihy, hlasové asistenty a média",
+        "strengths": [
+          "Nejexpresivnější a nejkvalitnější hlasový model ElevenLabs podle poskytovatele",
+          "90+ jazyků, audio tagy a limit 100 000 znaků na požadavek"
+        ],
+        "limitations": [
+          "Výstupem je pouze audio; model neodpovídá textem jako jazykový model",
+          "Není určen pro chatování, kódování ani jiné textové úlohy"
+        ],
+        "tags": [
+          "Cloud API",
+          "Hlasový výstup",
+          "TTS"
+        ],
+        "recommendedTemperature": null,
+        "recommendedTopP": null,
+        "recommendedRepetitionPenalty": null,
+        "recommendedMaxTokens": null
+      },
+      "capabilities": {
+        "vision": false,
+        "audioIn": false,
+        "toolUse": false,
+        "jsonSchema": false,
+        "reasoningTokens": false,
+        "promptCaching": false
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 80.0,
+        "outputPer1m": null
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "ElevenLabs API pricing a docs (elevenlabs.io/pricing/api, elevenlabs.io/docs/overview/models), 2026-12-11"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "eleven-v4-turbo",
+        "canonicalName": "Eleven v4 Turbo",
+        "provider": "ElevenLabs",
+        "family": "Eleven",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč ElevenLabs (ElevenAPI)",
+        "accessNote": "Realtime varianta Eleven v4 pro hlasové agenty; ultra-nízká latence (medián ~100 ms podle dokumentace ElevenLabs), audio tagy a podpora 90+ jazyků. Cena $0.04 za 1 000 znaků vstupního textu, tedy $40 za 1M znaků – nejde o tokenovou cenu. Výstupem je audio, ne text.",
+        "recommendedUse": "Nízkolatentní převod textu na řeč (TTS) pro hlasové agenty a konverzace v reálném čase",
+        "strengths": [
+          "Expresivita řady v4 při latenci kolem 100 ms",
+          "90+ jazyků a audio tagy pro řízení projevu"
+        ],
+        "limitations": [
+          "Výstupem je pouze audio; model neodpovídá textem jako jazykový model",
+          "Není určen pro chatování, kódování ani jiné textové úlohy"
+        ],
+        "tags": [
+          "Cloud API",
+          "Hlasový výstup",
+          "TTS",
+          "Rychlý"
+        ],
+        "recommendedTemperature": null,
+        "recommendedTopP": null,
+        "recommendedRepetitionPenalty": null,
+        "recommendedMaxTokens": null
+      },
+      "capabilities": {
+        "vision": false,
+        "audioIn": false,
+        "toolUse": false,
+        "jsonSchema": false,
+        "reasoningTokens": false,
+        "promptCaching": false
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 40.0,
+        "outputPer1m": null
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "ElevenLabs API pricing a docs (elevenlabs.io/pricing/api, elevenlabs.io/docs/overview/models), 2026-12-11"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "eleven-v3",
+        "canonicalName": "Eleven v3",
+        "provider": "ElevenLabs",
+        "family": "Eleven",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč ElevenLabs (ElevenAPI)",
+        "accessNote": "Emocionálně bohatý TTS model pro dramatický projev; podpora 70+ jazyků, limit 5 000 znaků na požadavek a podpora vícerečníkových dialogů. Cena $0.08 za 1 000 znaků vstupního textu, tedy $80 za 1M znaků – nejde o tokenovou cenu. Výstupem je audio, ne text.",
+        "recommendedUse": "Expresivní převod textu na řeč (TTS) pro audioknihy, podcasty, postavy a vícerečníkové dialogy",
+        "strengths": [
+          "Silný dramatický a emocionální projev podle poskytovatele",
+          "70+ jazyků a podpora vícerečníkových dialogů"
+        ],
+        "limitations": [
+          "Výstupem je pouze audio; model neodpovídá textem jako jazykový model",
+          "Limit 5 000 znaků na jeden požadavek"
+        ],
+        "tags": [
+          "Cloud API",
+          "Hlasový výstup",
+          "TTS"
+        ],
+        "recommendedTemperature": null,
+        "recommendedTopP": null,
+        "recommendedRepetitionPenalty": null,
+        "recommendedMaxTokens": null
+      },
+      "capabilities": {
+        "vision": false,
+        "audioIn": false,
+        "toolUse": false,
+        "jsonSchema": false,
+        "reasoningTokens": false,
+        "promptCaching": false
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 80.0,
+        "outputPer1m": null
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "ElevenLabs API pricing a docs (elevenlabs.io/pricing/api, elevenlabs.io/docs/overview/models), 2026-12-11"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "eleven-multilingual-v2",
+        "canonicalName": "Eleven Multilingual v2",
+        "provider": "ElevenLabs",
+        "family": "Eleven",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč ElevenLabs (ElevenAPI)",
+        "accessNote": "Stabilní TTS model pro dlouhé formy; podpora 29 jazyků, limit 10 000 znaků na požadavek a nejstabilnější generování dlouhých textů v řadě podle poskytovatele. Cena $0.08 za 1 000 znaků vstupního textu, tedy $80 za 1M znaků – nejde o tokenovou cenu. Výstupem je audio, ne text.",
+        "recommendedUse": "Převod dlouhých textů na řeč (TTS) pro audioknihy a dlouhý mluvený obsah",
+        "strengths": [
+          "Stabilní kvalita při dlouhých generováních podle poskytovatele",
+          "29 jazyků a limit 10 000 znaků na požadavek"
+        ],
+        "limitations": [
+          "Výstupem je pouze audio; model neodpovídá textem jako jazykový model",
+          "Menší počet jazyků (29) než novější řada v4 a v3"
+        ],
+        "tags": [
+          "Cloud API",
+          "Hlasový výstup",
+          "TTS"
+        ],
+        "recommendedTemperature": null,
+        "recommendedTopP": null,
+        "recommendedRepetitionPenalty": null,
+        "recommendedMaxTokens": null
+      },
+      "capabilities": {
+        "vision": false,
+        "audioIn": false,
+        "toolUse": false,
+        "jsonSchema": false,
+        "reasoningTokens": false,
+        "promptCaching": false
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 80.0,
+        "outputPer1m": null
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "ElevenLabs API pricing a docs (elevenlabs.io/pricing/api, elevenlabs.io/docs/overview/models), 2026-12-11"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "eleven-flash-v2-5",
+        "canonicalName": "Eleven Flash v2.5",
+        "provider": "ElevenLabs",
+        "family": "Eleven",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč ElevenLabs (ElevenAPI)",
+        "accessNote": "Rychlý a levný TTS model; ultra-nízká latence (medián ~100 ms podle dokumentace ElevenLabs), podpora 32 jazyků a limit 40 000 znaků na požadavek. Cena $0.04 za 1 000 znaků vstupního textu, tedy $40 za 1M znaků – polovina ceny plných modelů při API generování; nejde o tokenovou cenu. Výstupem je audio, ne text.",
+        "recommendedUse": "Rychlý převod textu na řeč (TTS) pro hlasové agenty, aplikace a velké objemy",
+        "strengths": [
+          "Ultra-nízká latence a poloviční cena za znak oproti plným modelům při API generování",
+          "Limit 40 000 znaků na požadavek a 32 jazyků"
+        ],
+        "limitations": [
+          "Výstupem je pouze audio; model neodpovídá textem jako jazykový model",
+          "Nižší expresivita než řada v4 a v3 určená pro dramatický projev"
+        ],
+        "tags": [
+          "Cloud API",
+          "Hlasový výstup",
+          "TTS",
+          "Rychlý",
+          "Levný"
+        ],
+        "recommendedTemperature": null,
+        "recommendedTopP": null,
+        "recommendedRepetitionPenalty": null,
+        "recommendedMaxTokens": null
+      },
+      "capabilities": {
+        "vision": false,
+        "audioIn": false,
+        "toolUse": false,
+        "jsonSchema": false,
+        "reasoningTokens": false,
+        "promptCaching": false
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": 40.0,
+        "outputPer1m": null
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "ElevenLabs API pricing a docs (elevenlabs.io/pricing/api, elevenlabs.io/docs/overview/models), 2026-12-11"
+      },
+      "localInstance": null
+    },
+    {
+      "model": {
+        "id": "scribe-v3",
+        "canonicalName": "ElevenLabs Scribe v3",
+        "provider": "ElevenLabs",
+        "family": "Scribe",
+        "releaseDate": null,
+        "knowledgeCutoff": null,
+        "contextWindowTokens": null,
+        "maxOutputTokens": null,
+        "architectureType": "DENSE",
+        "parameterCountB": null,
+        "isOpenWeights": false,
+        "zdrAvailable": false,
+        "lifecycleStatus": "ACTIVE",
+        "subscriptionTier": "Placený API klíč ElevenLabs (ElevenAPI)",
+        "accessNote": "Přepis řeči na text (STT) z nahrávek: diarizace reproduktorů až pro 32 mluvčích, přesné časové značky na úrovni slov a podpora 90+ jazyků. Cena $0.20 za hodinu zpracovaného audia – nejde o tokenovou cenu, proto katalog cenu za 1M tokenů neuvádí. Vstupem je audio, výstupem je textový přepis.",
+        "recommendedUse": "Automatický přepis nahrávek a schůzek na text s diarizací reproduktorů",
+        "strengths": [
+          "O 27 % méně chyb v přepisu než Scribe v2 na benchmarku FLEURS podle poskytovatele",
+          "Nejlepší diarizace v testech poskytovatele, 90+ jazyků a přesné časové značky slov"
+        ],
+        "limitations": [
+          "Vstupem musí být audio; negeneruje text z psaného zadání jako jazykový model",
+          "Cena se počítá za hodinu audia, takže ji nelze řadit do tokenových cenových žebříčků"
+        ],
+        "tags": [
+          "Cloud API",
+          "Přepis řeči (STT)",
+          "Audio vstup"
+        ],
+        "recommendedTemperature": null,
+        "recommendedTopP": null,
+        "recommendedRepetitionPenalty": null,
+        "recommendedMaxTokens": null
+      },
+      "capabilities": {
+        "vision": false,
+        "audioIn": true,
+        "toolUse": false,
+        "jsonSchema": false,
+        "reasoningTokens": false,
+        "promptCaching": false
+      },
+      "pricing": {
+        "channel": "API",
+        "inputPer1m": null,
+        "outputPer1m": null
+      },
+      "officialScores": {
+        "sourceUpdatedAt": "ElevenLabs API pricing a docs (elevenlabs.io/pricing/api, elevenlabs.io/docs/overview/models), 2026-12-11"
       },
       "localInstance": null
     }
